@@ -1,14 +1,22 @@
 #!/bin/zsh
 
-# Install homebrew and kitty beforehand
-
 if ! ls | grep -q "^install\.zsh$"; then
     echo "Error: install.zsh not found in current directory" >&2
     echo "Please cd to the directory containing install.zsh and run it again" >&2
     exit 1
 fi
 
+echo "*** Installing homebrew ***"
+if ! command -v brew >/dev/null && [[ ! -x /opt/homebrew/bin/brew ]]; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || exit 1
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
+echo "*** *** ***"
+
 echo "*** Installing brew packages ***"
+echo "- kitty"
+brew install --cask kitty
+
 echo "- neovim"
 brew install neovim
 
