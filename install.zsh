@@ -83,12 +83,11 @@ echo "*** *** ***"
 
 echo "*** Installing oh-my-zsh ***"
 
-if [[ -n "$ZSH" ]]; then
+if [[ -d "${ZSH:-$HOME/.oh-my-zsh}" ]]; then
   echo "  oh-my-zsh already installed"
-  ZSH="${ZSH:-$HOME/.oh-my-zsh}"
-  ZSH_CUSTOM="${ZSH_CUSTOM:-$ZSH/custom}"
 else
-  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+  # --unattended: don't start a new zsh in the middle of this script
+  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 fi
 
 echo "*** *** ***"
@@ -97,7 +96,7 @@ echo "*** Adding stuff to zshrc ***"
 ZSHRC_PATH="$HOME/.zshrc"
 SOURCE_COMMAND="source $(pwd)/.zshrc_dotfiles"
 
-if grep -q "$SOURCE_COMMAND" "$ZSHRC_PATH"; then
+if grep -qF "$SOURCE_COMMAND" "$ZSHRC_PATH"; then
     echo "  Line '$SOURCE_COMMAND' already exists in $ZSHRC_PATH"
 else
      echo $SOURCE_COMMAND >> $ZSHRC_PATH
@@ -110,17 +109,22 @@ source "$ZSHRC_PATH"
 if [[ -z "$ZSH_CUSTOM" ]]; then
   echo "!!! zsh custom not set !!!"
 else
-  git clone https://github.com/jeffreytse/zsh-vi-mode $ZSH_CUSTOM/plugins/zsh-vi-mode
-
-  git clone https://github.com/zsh-users/zsh-autosuggestions $ZSH_CUSTOM/plugins/zsh-autosuggestions
+  for repo in jeffreytse/zsh-vi-mode zsh-users/zsh-autosuggestions; do
+    dir="$ZSH_CUSTOM/plugins/${repo#*/}"
+    [[ -d $dir ]] || git clone "https://github.com/$repo" "$dir"
+  done
 fi
 
 PLUGINS_LINE_NUMBER=$(grep -n '^\s*plugins=' $ZSHRC_PATH | tail -1 | cut -d: -f1)
 PLUGINS="git zsh-vi-mode zsh-autosuggestions asdf"
 
-sed -i '' "${PLUGINS_LINE_NUMBER}c\\
-plugins=($PLUGINS)\\
+if [[ -n $PLUGINS_LINE_NUMBER ]]; then
+  sed -i '' "${PLUGINS_LINE_NUMBER}c\\
+plugins=($PLUGINS)
 " "$ZSHRC_PATH"
+else
+  echo "!!! no plugins= line in $ZSHRC_PATH: add plugins=($PLUGINS) before oh-my-zsh is sourced !!!"
+fi
 
 echo "*** *** ***"
 
