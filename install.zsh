@@ -4,7 +4,7 @@
 
 if ! ls | grep -q "^install\.zsh$"; then
     echo "Error: install.zsh not found in current directory" >&2
-    echo "Please cd to the directory containing install.sh and run it again" >&2
+    echo "Please cd to the directory containing install.zsh and run it again" >&2
     exit 1
 fi
 
@@ -17,6 +17,8 @@ brew install yazi
 
 echo "- zellij"
 brew install zellij
+brew install --cask font-caskaydia-mono-nerd-font
+# Zellij.app (native window) has no brew cask: download it from https://zellij.dev into ~/Applications
 
 echo "- asdf"
 brew install asdf
@@ -38,6 +40,11 @@ brew install ripgrep
 
 echo "- fd"
 brew install fd
+
+echo "- headroom (used by the hcc alias)"
+brew install pipx
+pipx install headroom-ai
+pipx ensurepath
 
 echo "*** *** ***"
 
