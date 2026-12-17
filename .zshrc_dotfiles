@@ -15,4 +15,5 @@ function y() {
 	rm -f -- "$tmp"
 }
 
-. /opt/homebrew/opt/asdf/libexec/asdf.sh
+# asdf 0.16+ has no asdf.sh to source: its shims only need to be on PATH
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
