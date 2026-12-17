@@ -294,7 +294,7 @@ default_mode "normal"
 // The name of the default layout to load on startup
 // Default: "default"
 // 
-default_layout "easyship"
+default_layout "claude-code"
  
 // The folder in which Zellij will look for layouts
 // (Requires restart)
@@ -456,3 +456,12 @@ show_startup_tips false
 // Default: true
 // 
 // show_release_notes false
+
+// Native Zellij.app window — mirrors kitty/kitty.conf
+terminal {
+    font "CaskaydiaMono Nerd Font Mono"
+    font_size 18
+    opacity 0.7
+    blur true
+    macos_option_as_alt "both"
+}
