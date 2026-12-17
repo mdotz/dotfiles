@@ -50,14 +50,26 @@ echo "*** *** ***"
 
 echo "*** Creating config symlinks ***"
 
+# A real folder already at the target (made by a first run of the app)
+# would get the link put inside it and keep shadowing the dotfiles: move it aside.
+link() {
+  local target=~/.config/$1
+  mkdir -p ~/.config
+  if [[ -e $target && ! -L $target ]]; then
+    mv "$target" "$target.bak.$(date +%s)"
+    echo "  moved existing $target aside"
+  fi
+  ln -sfh "$(pwd)/$1" "$target"
+}
+
 echo "- kitty"
-ln -sfh $(pwd)/kitty ~/.config/kitty
+link kitty
 
 echo "- nvim"
-ln -sfh $(pwd)/nvim ~/.config/nvim
+link nvim
 
 echo "- zellij"
-ln -sfh $(pwd)/zellij ~/.config/zellij
+link zellij
 
 echo "*** *** ***"
 

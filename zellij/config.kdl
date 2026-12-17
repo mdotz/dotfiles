@@ -299,7 +299,7 @@ default_layout "claude-code"
 // The folder in which Zellij will look for layouts
 // (Requires restart)
 // 
-layout_dir "/Users/marcinzielinski/.config/zellij/layouts/"
+// layout_dir "/path/to/my/layout_dir"
  
 // The folder in which Zellij will look for themes
 // (Requires restart)
