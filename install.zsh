@@ -20,6 +20,12 @@ brew install --cask kitty
 echo "- neovim"
 brew install neovim
 
+echo "- tree-sitter CLI (nvim-treesitter builds parsers with it)"
+brew install tree-sitter-cli
+
+echo "- gh (GitHub CLI)"
+brew install gh
+
 echo "- yazi"
 brew install yazi
 
